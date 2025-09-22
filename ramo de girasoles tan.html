@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Ramo de Girasoles</title>
+    <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(to bottom, #fde2b8, #f6c28b);
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      margin: 20px;
+      color: #4e342e;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #ffcc80;
+      cursor: pointer;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffb74d;
+      transform: scale(1.05);
+    }
+    .garden {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 10px;
+    }
+    svg {
+      margin: 10px;
+      width: 300px;
+      height: 400px;
+    }
+  </style>
+  </head>
+  <body>
+    <h1>🌻💛Para ti 💛🌻</h1>
+    <img src="../../Tania%20XV/Pagina/pomeranian.jpg" alt="pomeranian flores" title="pom"
+      style="width: 85px; height: 126px;">&nbsp;<button onclick="crearRamo()">Generar
+      ramo</button>
+    <div class="garden" id="garden"></div>
+    <script>
+    function crearRamo() {
+      const garden = document.getElementById("garden");
+      garden.innerHTML = ""; // limpiar antes de generar otro ramo
+      const xmlns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(xmlns, "svg");
+      svg.setAttribute("viewBox", "0 0 300 400");
+
+      const defs = document.createElementNS(xmlns, "defs");
+
+      // gradiente pétalos
+      const petalGradient = document.createElementNS(xmlns, "radialGradient");
+      petalGradient.setAttribute("id", "petalGradient");
+      let stop1 = document.createElementNS(xmlns, "stop");
+      stop1.setAttribute("offset", "0%");
+      stop1.setAttribute("stop-color", "#fff8b0");
+      petalGradient.appendChild(stop1);
+      let stop2 = document.createElementNS(xmlns, "stop");
+      stop2.setAttribute("offset", "70%");
+      stop2.setAttribute("stop-color", "#fdd866");
+      petalGradient.appendChild(stop2);
+      let stop3 = document.createElementNS(xmlns, "stop");
+      stop3.setAttribute("offset", "100%");
+      stop3.setAttribute("stop-color", "#e8a53a");
+      petalGradient.appendChild(stop3);
+      defs.appendChild(petalGradient);
+
+      // patrón semillas
+      const pattern = document.createElementNS(xmlns, "pattern");
+      pattern.setAttribute("id", "seeds");
+      pattern.setAttribute("patternUnits", "userSpaceOnUse");
+      pattern.setAttribute("width", "6");
+      pattern.setAttribute("height", "6");
+      const seed = document.createElementNS(xmlns, "circle");
+      seed.setAttribute("cx", "3");
+      seed.setAttribute("cy", "3");
+      seed.setAttribute("r", "2");
+      seed.setAttribute("fill", "#5d4037");
+      pattern.appendChild(seed);
+      defs.appendChild(pattern);
+
+      svg.appendChild(defs);
+
+      // tallos principales (varios convergen en el moño)
+      for (let i = 0; i < 5; i++) {
+        const stem = document.createElementNS(xmlns, "line");
+        stem.setAttribute("x1", 150 + (i - 2) * 15);
+        stem.setAttribute("y1", 200);
+        stem.setAttribute("x2", 150);
+        stem.setAttribute("y2", 380);
+        stem.setAttribute("stroke", "#2e7d32");
+        stem.setAttribute("stroke-width", "6");
+        svg.appendChild(stem);
+      }
+
+      // función para crear un girasol
+      function girasol(cx, cy, scale = 1) {
+        for (let i = 0; i < 20; i++) {
+          const petal = document.createElementNS(xmlns, "ellipse");
+          const angle = (i * 360) / 20;
+          const rad = (angle * Math.PI) / 180;
+          const px = cx + Math.cos(rad) * (40 * scale);
+          const py = cy + Math.sin(rad) * (40 * scale);
+          petal.setAttribute("cx", px);
+          petal.setAttribute("cy", py);
+          petal.setAttribute("rx", 12 * scale);
+          petal.setAttribute("ry", 30 * scale);
+          petal.setAttribute("fill", "url(#petalGradient)");
+          petal.setAttribute("transform", `rotate(${angle}, ${px}, ${py})`);
+          svg.appendChild(petal);
+        }
+        const center = document.createElementNS(xmlns, "circle");
+        center.setAttribute("cx", cx);
+        center.setAttribute("cy", cy);
+        center.setAttribute("r", 28 * scale);
+        center.setAttribute("fill", "url(#seeds)");
+        svg.appendChild(center);
+      }
+
+      // disposición en ramo
+      girasol(150, 120, 1.1);
+      girasol(110, 150, 0.9);
+      girasol(190, 150, 0.9);
+      girasol(130, 190, 0.8);
+      girasol(170, 190, 0.8);
+
+      // moño del ramo
+      const ribbon = document.createElementNS(xmlns, "ellipse");
+      ribbon.setAttribute("cx", 150);
+      ribbon.setAttribute("cy", 370);
+      ribbon.setAttribute("rx", 40);
+      ribbon.setAttribute("ry", 15);
+      ribbon.setAttribute("fill", "#4caf50");
+      svg.appendChild(ribbon);
+
+      garden.appendChild(svg);
+    }
+  </script>
+  </body>
+</html>
